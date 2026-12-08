@@ -1,12 +1,13 @@
+import type { Metadata } from 'next'
+import { useMDXComponent } from 'next-contentlayer2/hooks'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Metadata } from 'next/types'
-import { useMDXComponent } from 'next-contentlayer2/hooks'
 
 import { ExternalLink } from '#/components/ExternalLink'
 import { HugeHeading } from '#/components/HugeHeading'
 import { formatBlogMetadata, getPostBySlug } from '#/lib/blog'
 import { getBaseMetadata, siteMetadata } from '#/lib/constants'
+
 import styles from './page.module.css'
 
 export const dynamic = 'force-static'
@@ -14,7 +15,8 @@ export const dynamic = 'force-static'
 export async function generateMetadata({
   params,
 }: SlugProps): Promise<Metadata | undefined> {
-  const post = getPostBySlug(params.slug)
+  const { slug } = await params
+  const post = getPostBySlug(slug)
   if (!post) {
     return
   }
@@ -28,8 +30,9 @@ export async function generateMetadata({
   })
 }
 
-export default function BlogPostTemplate({ params }: SlugProps) {
-  const post = getPostBySlug(params.slug)
+export default async function BlogPostTemplate({ params }: SlugProps) {
+  const { slug } = await params
+  const post = getPostBySlug(slug)
   if (!post) {
     return notFound()
   }
@@ -54,7 +57,7 @@ export default function BlogPostTemplate({ params }: SlugProps) {
 }
 
 type SlugProps = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 // Mdx

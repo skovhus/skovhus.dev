@@ -1,4 +1,4 @@
-import React from 'react'
+import type { ReactElement } from 'react'
 
 import { ExternalIcon } from './ExternalIcon'
 
@@ -7,7 +7,7 @@ export const ExternalLink = ({
   showIcon = false,
   href,
 }: {
-  children: JSX.Element | string
+  children: ReactElement | string
   href: string
   showIcon?: boolean
 }) => (

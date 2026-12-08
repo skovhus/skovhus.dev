@@ -7,13 +7,8 @@ export type BlogPost = ContentlayerBlogPost & {
   timeToRead: number
 }
 
-export function getPostBySlug(slug: string): BlogPost {
-  const post = getAllBlogPosts().find((p) => p.slug === slug)
-  if (!post) {
-    throw new Error(`No post found for slug: ${slug}`)
-  }
-
-  return post
+export function getPostBySlug(slug: string): BlogPost | undefined {
+  return getAllBlogPosts().find((p) => p.slug === slug)
 }
 
 /**
